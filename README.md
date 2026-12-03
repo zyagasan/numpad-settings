@@ -4,6 +4,8 @@
 
 # NumberPad Settings
 
+**日本語** | [English](README.en.md)
+
 **Microsoft Number Pad を、マクロパッドとして使うための常駐アプリ**
 
 キーごとにアプリ起動やショートカットを割り当てられます。0 を押しながらのもう 1 段と、アプリごとの切り替えにも対応しています。<br>
@@ -15,6 +17,7 @@
 [![C#](https://img.shields.io/badge/C%23-5-239120?logo=csharp&logoColor=white)](#ビルド)
 [![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)](#ビルド)
 [![Last commit](https://img.shields.io/github/last-commit/zyagasan/numpad-settings)](https://github.com/zyagasan/numpad-settings/commits/main)
+[![Release](https://img.shields.io/github/v/release/zyagasan/numpad-settings)](https://github.com/zyagasan/numpad-settings/releases/latest)
 
 <img src="docs/demo.gif" width="820" alt="起動アニメーションと割り当て画面のデモ">
 
@@ -39,15 +42,15 @@
 
 ## 特徴
 
-| | |
+| 機能 | 内容 |
 |---|---|
-| 🎯 **キーの割り当て** | どのキーにも「アプリ・ファイル・URL を開く」か「キーの組み合わせを送る」を割り当てられます |
-| 0️⃣ **0 を押しながら** | 0 を押したまま別のキーを押すと、もう 1 段の割り当てが使えます。0 を普通に打ったときは、そのまま 0 が入力されます |
-| 🪟 **アプリごとの割り当て** | 前面のアプリに合わせて割り当てを切り替えます。設定のないキーは共通の割り当てを使います |
-| 📋 **早見表** | 0 を長押しすると、0 + キーの一覧が画面の右下に出ます |
-| 🔋 **電池と接続状態** | トレイのアイコンが残量のリングになります。20% 以下で通知します |
-| ⌨️ **ほかのキーボードはそのまま** | 割り当ての対象はこのパッドからの入力だけです。本体キーボードのテンキーや Backspace には影響しません |
-| 🚀 **自動起動** | サインイン時にトレイに常駐します（トレイのメニューでオン・オフ） |
+| **キーの割り当て** | どのキーにも「アプリ・ファイル・URL を開く」か「キーの組み合わせを送る」を割り当てられます |
+| **0 を押しながら** | 0 を押したまま別のキーを押すと、もう 1 段の割り当てが使えます。0 を普通に打ったときは、そのまま 0 が入力されます |
+| **アプリごとの割り当て** | 前面のアプリに合わせて割り当てを切り替えます。設定のないキーは共通の割り当てを使います |
+| **早見表** | 0 を長押しすると、0 + キーの一覧が画面の右下に出ます |
+| **電池と接続状態** | トレイのアイコンが残量のリングになります。20% 以下で通知します |
+| **ほかのキーボードはそのまま** | 割り当ての対象はこのパッドからの入力だけです。本体キーボードのテンキーや Backspace には影響しません |
+| **自動起動** | サインイン時にトレイに常駐します（トレイのメニューでオン・オフ） |
 
 ## スクリーンショット
 
@@ -80,6 +83,16 @@
 
 ## インストール
 
+### ビルド済みの exe を使う
+
+1. [Releases](https://github.com/zyagasan/numpad-settings/releases/latest) から `numpad-settings-<バージョン>.zip` をダウンロードします。
+2. 好きなフォルダに展開して、`numpad.exe` を起動します。設定はこのフォルダの `config.ini` に保存されます。
+
+> [!NOTE]
+> exe にはコード署名をしていないので、初回は Windows SmartScreen の警告が出ることがあります。**詳細情報** → **実行** で起動できます。気になる場合は、次のようにソースからビルドしてください。
+
+### ソースからビルドする
+
 ```powershell
 git clone https://github.com/zyagasan/numpad-settings.git
 cd numpad-settings
@@ -87,7 +100,7 @@ cd numpad-settings
 .\numpad.exe
 ```
 
-初回起動時に、[`config.example.ini`](config.example.ini) から `config.ini` が作られます。
+どちらの場合も、初回起動時に [`config.example.ini`](config.example.ini) から `config.ini` が作られます。
 
 > [!TIP]
 > サインイン時に自動で起動させるには、トレイのアイコンを右クリックして **Windows 起動時に開始** にチェックを入れます。
