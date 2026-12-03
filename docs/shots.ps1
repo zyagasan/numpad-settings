@@ -39,7 +39,7 @@ $s = Snap $f; Save-Framed $s "$PSScriptRoot\screen-chord.png"; $s.Dispose()
 $apps.Selected = 1; Set-F $f 'app' $names[1]; Set-F $f 'key' '4'; Call $f 'ShowKey'; Wait-UI 700
 $s = Snap $f; Save-Framed $s "$PSScriptRoot\screen-app.png"; $s.Dispose()
 
-# 4. デバイスの詳細（固有の ID はぼかす）
+# 4. デバイスの詳細（固有の ID は白で消す）
 $rows = [Activator]::CreateInstance($a.GetType('Rows'), $any, $null, @(, $dev.Info), $null)
 $ctor = $a.GetType('Dialog').GetConstructors($any)[0]
 $d = $ctor.Invoke(@('デバイスの詳細', $null, $rows, [string[]]@('コピー', '閉じる'), [Windows.Forms.DialogResult[]]@('Yes', 'Cancel')))
@@ -48,10 +48,8 @@ $s = Snap $d
 $lw = Get-F $rows 'lw'; $rh = Get-F $rows 'rh'; $hide = 'Bluetooth アドレス', 'コンテナ ID', 'インスタンス ID'
 for ($i = 0; $i -lt $dev.Info.Count; $i++) {
   if ($hide -notcontains $dev.Info[$i][0]) { continue }
-  $x = $rows.Left + $lw; $y = $rows.Top + $i * $rh + 4; $w = $rows.Width - $lw; $h = $rh - 8
-  $small = New-Object Drawing.Bitmap ([int]($w / 10)), ([int]($h / 10)); $sg = [Drawing.Graphics]::FromImage($small); $sg.InterpolationMode = 'HighQualityBilinear'
-  $sg.DrawImage($s, (New-Object Drawing.Rectangle 0, 0, $small.Width, $small.Height), (New-Object Drawing.Rectangle $x, $y, $w, $h), 'Pixel')
-  $g = [Drawing.Graphics]::FromImage($s); $g.InterpolationMode = 'HighQualityBilinear'; $g.DrawImage($small, (New-Object Drawing.Rectangle $x, $y, $w, $h)); $g.Dispose(); $sg.Dispose(); $small.Dispose()
+  # 値の欄を白で塗りつぶす（行の区切り線は残す）
+  $g = [Drawing.Graphics]::FromImage($s); $g.FillRectangle([Drawing.Brushes]::White, $rows.Left + $lw, $rows.Top + $i * $rh + 2, $rows.Width - $lw, $rh - 4); $g.Dispose()
 }
 Save-Framed $s "$PSScriptRoot\screen-device.png" $true; $s.Dispose()
 
