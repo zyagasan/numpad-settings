@@ -1,0 +1,16 @@
+# ビルド成果物（build.ps1 で作り直せる）
+numpad.exe
+app.ico
+test-result.txt
+
+# 個人の設定とログ（機器の ID が入る）
+config.ini
+config.ini.bak
+*.log
+demo-rect.txt
+
+# 録画の元データ（ID をぼかした版は docs/ にある）
+demo/
+
+# 作業メモ
+plan.md
